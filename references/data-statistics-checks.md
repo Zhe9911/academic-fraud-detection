@@ -18,6 +18,14 @@ Use these checks for raw datasets, tables, supplements, code, reported p-values,
 6. Check biological/technical consistency: batch effects, barcode/sample swaps, contamination signatures, impossible taxa/gene IDs, implausible read counts, or duplicated sample profiles.
 7. Check data availability claims: stated repository accession exists, files match the paper, metadata maps to tables, and sample counts reconcile across sources.
 
+## Reproducibility Protocol
+
+When recalculating results, report the exact inputs, formula or code, software/library versions, rounding rules, and tolerance. If raw data is unavailable, say whether the check used summary statistics only.
+
+For repository data, verify that accession IDs resolve, files are downloadable, file names match the paper, sample IDs reconcile with metadata, and row/column counts match reported n. If repository records changed over time, note the accessed version or commit.
+
+For code, check whether scripts can plausibly produce the reported tables and figures. Missing dependencies, hard-coded values, post-hoc exclusions, or undocumented preprocessing are reproducibility concerns, not automatic fraud findings.
+
 ## Statistical Caution
 
 Unusual statistics are leads, not proof. State assumptions behind any probability claim, and avoid presenting Benford tests, GRIM/GRIMMER, p-curve, or digit tests as conclusive without context.

@@ -23,10 +23,16 @@ This skill performs risk triage and evidence organization. It does not make fina
 
 ## Installation
 
-Copy this folder into your Codex skills directory:
+Copy this folder into your Codex skills directory.
 
 ```text
 ~/.codex/skills/academic-fraud-detection
+```
+
+On Windows, the path is typically:
+
+```text
+C:\Users\<you>\.codex\skills\academic-fraud-detection
 ```
 
 Then invoke it with:
@@ -56,8 +62,23 @@ academic-fraud-detection/
 Use $academic-fraud-detection to assess this paper and its supplementary data for image duplication, impossible statistics, and citation anomalies. Produce a neutral evidence table with limitations and recommended next checks.
 ```
 
+## Output Style
+
+The skill favors concise triage reports with:
+
+- overall risk level
+- evidence table
+- artifact locations
+- benign alternatives
+- limitations
+- recommended next checks
+
 ## Responsible Use
 
 Use authoritative sources where possible: article PDFs, publisher pages, raw data repositories, journal notices, PubMed, Crossref, ORCID, Retraction Watch, trial registries, grant databases, and institutional statements.
 
 Avoid accusations based on reputation, identity, writing style, venue alone, or AI-detector scores. Convert public accusations into neutral evidence memos.
+
+## License
+
+No license is declared yet. Add a license before encouraging third-party reuse.

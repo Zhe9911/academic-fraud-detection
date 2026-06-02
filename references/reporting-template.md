@@ -10,6 +10,12 @@ Use this structure for detailed academic fraud or misconduct risk reports.
 - Main findings: 3-5 concise bullets.
 - Recommended next step: request originals, recompute analysis, contact journal, contact institution, or no action.
 
+## Evidence Inventory
+
+| Artifact | Source | Status | Notes |
+| --- | --- | --- | --- |
+| PDF / data / figure / record | DOI, URL, file name, accession, or archive | Provided / verified / inaccessible / needed | Version, access date, or limitation |
+
 ## Evidence Table
 
 | ID | Finding | Location | Evidence | Strength | Benign alternatives | Next check |
@@ -30,6 +36,13 @@ For each finding:
 ## Methods Used
 
 Document searches, tools, formulas, thresholds, source databases, dates accessed, and any transformations applied to files or images.
+
+## Confidence Rubric
+
+- High: directly observable or reproducible from primary artifacts, with low dependence on assumptions.
+- Medium: strong anomaly or pattern, but confirmation requires originals, raw data, or author/journal records.
+- Low: weak signal, limited source material, indirect evidence, or substantial benign alternatives.
+- Inconclusive: evidence is insufficient, inaccessible, or contradictory.
 
 ## Limitations
 
