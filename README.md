@@ -39,16 +39,18 @@ Avoid using this skill to make public accusations. Use it to prepare clear, evid
 
 ### Codex
 
-Copy this folder into your Codex skills directory:
+Install directly from GitHub. The destination folder should be named `academic-fraud-detection`, because that is the skill name in `SKILL.md`.
 
-```text
-~/.codex/skills/academic-fraud-detection
+macOS/Linux:
+
+```bash
+git clone https://github.com/Zhe9911/academic-fraud-detection-skill ~/.codex/skills/academic-fraud-detection
 ```
 
-On Windows, the path is typically:
+Windows PowerShell:
 
-```text
-C:\Users\<you>\.codex\skills\academic-fraud-detection
+```powershell
+git clone https://github.com/Zhe9911/academic-fraud-detection-skill "$env:USERPROFILE\.codex\skills\academic-fraud-detection"
 ```
 
 Then invoke the skill with:
@@ -59,7 +61,13 @@ $academic-fraud-detection
 
 ### Claude Code
 
-Clone or open this repository in Claude Code. Ask Claude Code to use the repository instructions:
+Clone or open this repository in Claude Code:
+
+```bash
+git clone https://github.com/Zhe9911/academic-fraud-detection-skill
+```
+
+Then ask Claude Code to use the repository instructions:
 
 ```text
 Use the Academic Fraud Detection Skill in this repository to assess this paper and supplementary data for academic integrity risks.
@@ -73,7 +81,7 @@ Claude Code should read:
 
 ### Other AI Agents
 
-Provide the agent with `SKILL.md` first. Then ask it to load only the relevant reference file:
+Clone or download this repository, provide the agent with `SKILL.md` first, then ask it to load only the relevant reference file:
 
 - `references/figure-image-checks.md` for image or figure concerns
 - `references/data-statistics-checks.md` for data or statistical concerns
@@ -109,6 +117,7 @@ The skill is designed to produce concise triage reports with:
 academic-fraud-detection/
 ├── SKILL.md
 ├── README.md
+├── LICENSE
 ├── AGENTS.md
 ├── CLAUDE.md
 ├── agents/
@@ -128,7 +137,7 @@ Do not rely on venue reputation, author identity, nationality, writing style, or
 
 ## License
 
-No license is declared yet. Add a license before encouraging third-party reuse.
+This project is released under the MIT License. See `LICENSE`.
 
 ---
 
@@ -173,16 +182,18 @@ No license is declared yet. Add a license before encouraging third-party reuse.
 
 ### Codex
 
-将该文件夹复制到 Codex 的 skills 目录：
+可以直接从 GitHub 安装。目标文件夹应命名为 `academic-fraud-detection`，因为这是 `SKILL.md` 中定义的 skill 名称。
 
-```text
-~/.codex/skills/academic-fraud-detection
+macOS/Linux：
+
+```bash
+git clone https://github.com/Zhe9911/academic-fraud-detection-skill ~/.codex/skills/academic-fraud-detection
 ```
 
-在 Windows 上通常是：
+Windows PowerShell：
 
-```text
-C:\Users\<你的用户名>\.codex\skills\academic-fraud-detection
+```powershell
+git clone https://github.com/Zhe9911/academic-fraud-detection-skill "$env:USERPROFILE\.codex\skills\academic-fraud-detection"
 ```
 
 然后用下面的方式调用：
@@ -193,7 +204,13 @@ $academic-fraud-detection
 
 ### Claude Code
 
-在 Claude Code 中克隆或打开这个仓库，然后要求 Claude Code 使用仓库中的说明：
+在 Claude Code 中克隆或打开这个仓库：
+
+```bash
+git clone https://github.com/Zhe9911/academic-fraud-detection-skill
+```
+
+然后要求 Claude Code 使用仓库中的说明：
 
 ```text
 Use the Academic Fraud Detection Skill in this repository to assess this paper and supplementary data for academic integrity risks.
@@ -207,7 +224,7 @@ Claude Code 应该读取：
 
 ### 其他 AI Agent
 
-先把 `SKILL.md` 提供给 agent。然后根据任务类型加载对应参考文件：
+克隆或下载这个仓库，先把 `SKILL.md` 提供给 agent，然后根据任务类型加载对应参考文件：
 
 - `references/figure-image-checks.md`：图片或图表问题
 - `references/data-statistics-checks.md`：数据或统计问题
@@ -243,6 +260,7 @@ Use $academic-fraud-detection to assess this paper and its supplementary data fo
 academic-fraud-detection/
 ├── SKILL.md
 ├── README.md
+├── LICENSE
 ├── AGENTS.md
 ├── CLAUDE.md
 ├── agents/
@@ -262,4 +280,4 @@ academic-fraud-detection/
 
 ## 许可证
 
-目前尚未声明许可证。如果希望鼓励第三方复用，建议之后补充明确的开源许可证。
+本项目使用 MIT License 发布。详见 `LICENSE`。
