@@ -1,71 +1,75 @@
 ---
 name: academic-fraud-detection
-description: Detect, triage, and document academic integrity risks in manuscripts, published papers, preprints, theses, datasets, figures/images, statistical results, references, CVs, grant materials, peer-review records, or publication histories. Use when asked to check for academic fraud, research misconduct, fabricated or falsified data, plagiarism, paper-mill patterns, image manipulation, citation/reference anomalies, authorship or affiliation concerns, impossible statistics, duplicated work, or to prepare a neutral evidence report for journals, institutions, collaborators, or reviewers.
+description: Audit research papers for figure, raw data, statistical, code, and reproducibility integrity issues. Use when asked to inspect manuscripts, preprints, published papers, supplements, figures/images, charts, tables, raw or processed datasets, metadata, analysis scripts, notebooks, repositories, statistical results, or data availability claims for image manipulation, duplicated panels, mismatched labels, impossible values, non-reproducible results, code/data inconsistencies, or evidence reports focused on paper figures, data, and code.
 ---
 
 # Academic Fraud Detection
 
+## Scope
+
+Focus on the technical integrity of paper outputs: figures, charts, tables, raw data, processed data, metadata, statistical results, code, notebooks, repositories, and reproducibility claims.
+
+Do not perform broad background investigations. Do not check plagiarism, text reuse, citation networks, author identity, affiliation history, CV claims, publication lists, retraction status, or institutional reputation unless the user explicitly asks for those outside this skill.
+
+Use live sources only to obtain or verify the artifacts needed for the data audit: paper PDF, supplements, dataset accession, code repository, protocol, version date, and related data files.
+
 ## Operating Standard
 
-Treat every assessment as risk triage, not a final misconduct finding. Use neutral language: "indicator", "inconsistency", "requires explanation", "not established", and "cannot verify from available evidence". Do not accuse a person of fraud unless the user provides an official finding; instead describe the evidence and plausible benign alternatives.
+Treat every assessment as risk triage, not a final misconduct finding. Use neutral language: "indicator", "inconsistency", "requires explanation", "not established", and "cannot verify from available evidence".
 
-Preserve evidence quality. Record source URLs, file names, page/figure/table numbers, timestamps, exact queried terms, and tool outputs. Distinguish direct observations from inference.
+Preserve evidence quality. Record source URLs, file names, page/figure/table numbers, panel labels, sample IDs, accession IDs, commit hashes, timestamps, exact queried terms, and tool outputs. Distinguish direct observations from inference.
 
 If the user provides too little material, do a bounded triage from available evidence and state what is missing. Do not ask for clarification unless the missing input would change the task type or create a legal/reputational risk.
 
 ## Workflow
 
-1. Define the scope: target artifact, claim under review, suspected issue type, user's purpose, and acceptable output format.
-2. Build an evidence inventory: list documents, figures, datasets, metadata, code, protocols, supplements, retractions, corrections, expressions of concern, and prior related papers. Mark each item as provided, found live, inaccessible, or needed.
-3. Preserve traceability: keep artifact names, versions, access dates, DOI/URL/accession IDs, and page/figure/table coordinates for every observation.
+1. Define the audit target: paper/version, figures/tables under concern, dataset, code repository, statistical result, and expected output format.
+2. Build an evidence inventory: PDF, supplements, original/uncropped figures, raw data, processed data, metadata, protocols, scripts, notebooks, environment files, repository commits, and result tables. Mark each item as provided, found live, inaccessible, or needed.
+3. Preserve traceability: keep artifact names, versions, access dates, DOI/URL/accession IDs, commit hashes, and page/figure/table coordinates for every observation.
 4. Select checks:
-   - Figures/images: read `references/figure-image-checks.md`.
+   - Figures/images/charts: read `references/figure-image-checks.md`.
    - Data/statistics: read `references/data-statistics-checks.md`.
-   - Text/references/publication record: read `references/text-record-checks.md`.
-   - Reporting/escalation: read `references/reporting-template.md`.
-5. Run only checks supportable by the available artifacts. For current publication status, retractions, journal pages, Crossref, PubMed, ORCID, institutional pages, trial registries, repository records, or other live records, browse or query authoritative sources.
+   - Code/reproducibility: read `references/code-reproducibility-checks.md`.
+   - Reporting: read `references/reporting-template.md`.
+5. Run only checks supportable by the available artifacts. Prefer reproducible comparisons, recalculations, and file-to-result reconciliation over impressionistic claims.
 6. Rank findings by evidentiary strength:
-   - High: directly observable duplication/manipulation, impossible values, contradictory metadata, verified retraction/correction, or reproducible analysis inconsistency.
-   - Medium: strong pattern requiring explanation but with plausible benign causes.
-   - Low: weak anomaly, missing information, or pattern that needs more source material.
-7. Prepare output with a concise summary, evidence table, limitations, recommended next checks, and any benign explanations that should be ruled out.
+   - High: directly observable duplication/manipulation, impossible values, contradictory metadata, or reproducible analysis inconsistency.
+   - Medium: strong technical pattern requiring explanation but with plausible benign causes.
+   - Low: weak anomaly, missing information, or pattern that needs original files or reruns.
+7. Prepare output with a concise summary, evidence inventory, evidence table, limitations, benign alternatives, and recommended next checks.
 
 ## Intake Checklist
 
-For papers or preprints, collect DOI/URL, version date, PDF, supplements, data/code links, figures under concern, and related papers.
+For papers or preprints, collect DOI/URL, version date, PDF, supplements, figures under concern, data/code links, protocols, and methods sections relevant to the checked results.
 
-For datasets or statistics, collect raw data, processed data, scripts/notebooks, protocol/preregistration, reported summary statistics, and table/figure locations.
+For figures and charts, collect source panels if available, captions, axis labels, legends, scale bars, sample/group labels, plotting code, and the table or data file used to generate each visual.
 
-For CVs, grants, or publication records, collect the claim list, official pages, ORCID, publisher records, funding records, archived pages, and date range.
+For datasets and statistics, collect raw data, processed data, metadata, sample IDs, reported sample sizes, statistical methods, summary statistics, and table/figure locations.
 
-For user-provided allegations, extract the concrete checkable claims and ignore unsupported conclusions until evidence is reviewed.
+For code and reproducibility, collect scripts, notebooks, package/environment files, containers, workflow files, input/output paths, seeds, commit hashes, and instructions from the repository.
+
+For user-provided allegations, extract concrete checkable claims about figures, data, statistics, or code. Ignore unsupported conclusions until evidence is reviewed.
 
 ## Guardrails
 
-Do not rely on vibes, venue reputation alone, author identity, nationality, institution, writing style, or AI-detector scores as misconduct evidence.
-
-Do not overstate plagiarism without comparing sources, licenses, quotation, citation context, and disciplinary norms.
+Do not rely on venue reputation, author identity, nationality, institution, writing style, or AI-detector scores as evidence.
 
 Do not infer data fabrication from statistical unusualness alone. State when a result is merely improbable under stated assumptions.
 
-When the user asks for an accusation, complaint, or public post, convert it into a neutral evidence memo unless they explicitly need a formal complaint. Formal complaints must identify evidence, affected work, and requested investigation without defamatory claims beyond the evidence.
+Do not report "non-reproducible" when the issue is only missing dependencies, incomplete instructions, unavailable raw data, or environment mismatch. Name the exact blocker.
+
+When the user asks for an accusation, complaint, or public post, convert it into a neutral technical evidence memo unless they explicitly need a formal complaint. Formal complaints must identify evidence, affected work, and requested investigation without claims about intent or guilt.
 
 Never publish or amplify private personal data, non-public allegations, reviewer identities, or confidential peer-review material unless the user has a legitimate purpose and the output is limited to an appropriate recipient.
-
-## Useful Source Hierarchy
-
-Prefer primary and authoritative sources: article PDFs, supplements, raw data repositories, protocols, journal notices, publisher pages, PubMed/Crossref records, Retraction Watch entries, institutional statements, ORCID, funding databases, registered reports, trial registries, and archived versions.
-
-Use blogs, social media, PubPeer, and community comments as leads. Verify independently before treating them as evidence.
 
 ## Outputs
 
 For quick triage, return:
 
-- Overall risk: low, medium, high, or inconclusive.
-- Top findings with artifact locations.
-- Evidence status: provided, independently verified, inferred, or missing.
+- Overall technical integrity risk: low, medium, high, or inconclusive.
+- Evidence inventory: provided, independently verified, inferred, inaccessible, or missing.
+- Top findings with exact artifact locations.
 - What would confirm or refute each finding.
-- Recommended next steps.
+- Recommended next checks.
 
 For detailed reviews, use the structure in `references/reporting-template.md`.

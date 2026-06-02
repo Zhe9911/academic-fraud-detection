@@ -1,4 +1,4 @@
 interface:
   display_name: "Academic Fraud Detection"
-  short_description: "Detect and document academic integrity risks"
-  default_prompt: "Use $academic-fraud-detection to assess a paper, dataset, image set, CV, grant, or publication record for academic fraud indicators."
+  short_description: "Audit paper figures, data, code, and statistics"
+  default_prompt: "Use $academic-fraud-detection to audit a paper's figures, datasets, statistics, code, and reproducibility claims."
