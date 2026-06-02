@@ -1,8 +1,19 @@
 # Academic Fraud Detection Skill
 
-A Codex skill for triaging academic integrity risks and organizing evidence in a neutral, reproducible way.
+An AI-agent skill for triaging academic integrity risks and organizing evidence in a neutral, reproducible way.
+
+The repository is packaged as a Codex skill, but the workflow is not Codex-specific. Claude Code, other coding agents, and general AI assistants can also use the same `SKILL.md` and `references/` files as an instruction pack.
 
 This skill is intended for research-integrity review, manuscript screening, peer-review support, evidence preparation, and follow-up checks on papers, datasets, figures, references, CVs, grants, or publication records.
+
+## Compatibility
+
+This repository can be used in several ways:
+
+- **Codex / OpenAI agent skills**: install the folder as a skill and invoke `$academic-fraud-detection`.
+- **Claude Code**: open this repository in Claude Code. The included `CLAUDE.md` points Claude to `SKILL.md` and the reference files.
+- **Other AI agents**: provide `SKILL.md` as the main instruction file, then load only the relevant files from `references/`.
+- **Manual use**: read `SKILL.md` for the workflow and use `references/reporting-template.md` to structure a report.
 
 ## What This Skill Helps With
 
@@ -24,7 +35,9 @@ It helps identify indicators, inconsistencies, and issues that may require expla
 
 Avoid using this skill to make public accusations. Use it to prepare clear, evidence-based, neutral reports.
 
-## Installation
+## Installation and Use
+
+### Codex
 
 Copy this folder into your Codex skills directory:
 
@@ -44,10 +57,37 @@ Then invoke the skill with:
 $academic-fraud-detection
 ```
 
-## Example Prompt
+### Claude Code
+
+Clone or open this repository in Claude Code. Ask Claude Code to use the repository instructions:
+
+```text
+Use the Academic Fraud Detection Skill in this repository to assess this paper and supplementary data for academic integrity risks.
+```
+
+Claude Code should read:
+
+- `CLAUDE.md` for the adapter note
+- `SKILL.md` for the main workflow
+- relevant files in `references/` for specific checks
+
+### Other AI Agents
+
+Provide the agent with `SKILL.md` first. Then ask it to load only the relevant reference file:
+
+- `references/figure-image-checks.md` for image or figure concerns
+- `references/data-statistics-checks.md` for data or statistical concerns
+- `references/text-record-checks.md` for plagiarism, citation, CV, authorship, or publication-record concerns
+- `references/reporting-template.md` for detailed report drafting
+
+## Example Prompts
 
 ```text
 Use $academic-fraud-detection to assess this paper and its supplementary data for image duplication, impossible statistics, and citation anomalies. Produce a neutral evidence table with limitations and recommended next checks.
+```
+
+```text
+Use the Academic Fraud Detection Skill in this repository. Check the provided manuscript, figures, and references for research-integrity risk indicators. Do not make accusations; report evidence, uncertainty, benign alternatives, and next checks.
 ```
 
 ## Expected Output
@@ -69,6 +109,8 @@ The skill is designed to produce concise triage reports with:
 academic-fraud-detection/
 ├── SKILL.md
 ├── README.md
+├── AGENTS.md
+├── CLAUDE.md
 ├── agents/
 │   └── openai.yaml
 └── references/
@@ -92,9 +134,20 @@ No license is declared yet. Add a license before encouraging third-party reuse.
 
 # 学术造假检测 Skill
 
-这是一个用于 Codex 的 skill，目标是帮助进行学术诚信风险初筛，并以中立、可复核的方式整理证据。
+这是一个适用于 AI agent 的 skill，用于帮助进行学术诚信风险初筛，并以中立、可复核的方式整理证据。
+
+这个仓库按 Codex skill 的格式打包，但工作流本身并不只适用于 Codex。Claude Code、其他编程 agent，以及通用 AI 助手也可以把 `SKILL.md` 和 `references/` 作为一组任务说明来使用。
 
 它适用于科研诚信审查、论文初筛、同行评审辅助、证据整理，以及对论文、数据集、图片、参考文献、简历、基金材料或发表记录进行后续核查。
+
+## 兼容性
+
+这个仓库可以用几种方式使用：
+
+- **Codex / OpenAI agent skills**：把整个文件夹安装为 skill，然后调用 `$academic-fraud-detection`。
+- **Claude Code**：在 Claude Code 中打开该仓库。仓库中的 `CLAUDE.md` 会提示 Claude 读取 `SKILL.md` 和相关参考文件。
+- **其他 AI agent**：先把 `SKILL.md` 作为主说明文件提供给 agent，再按任务类型加载 `references/` 下的对应文件。
+- **人工使用**：阅读 `SKILL.md` 了解流程，并用 `references/reporting-template.md` 组织报告。
 
 ## 这个 Skill 可以帮助做什么
 
@@ -116,7 +169,9 @@ No license is declared yet. Add a license before encouraging third-party reuse.
 
 不建议用这个 skill 直接发布公开指控。更合适的用法是生成清晰、基于证据、措辞中立的报告。
 
-## 安装方法
+## 安装和使用
+
+### Codex
 
 将该文件夹复制到 Codex 的 skills 目录：
 
@@ -136,16 +191,37 @@ C:\Users\<你的用户名>\.codex\skills\academic-fraud-detection
 $academic-fraud-detection
 ```
 
+### Claude Code
+
+在 Claude Code 中克隆或打开这个仓库，然后要求 Claude Code 使用仓库中的说明：
+
+```text
+Use the Academic Fraud Detection Skill in this repository to assess this paper and supplementary data for academic integrity risks.
+```
+
+Claude Code 应该读取：
+
+- `CLAUDE.md`：适配说明
+- `SKILL.md`：主工作流
+- `references/` 中与任务相关的具体检查文件
+
+### 其他 AI Agent
+
+先把 `SKILL.md` 提供给 agent。然后根据任务类型加载对应参考文件：
+
+- `references/figure-image-checks.md`：图片或图表问题
+- `references/data-statistics-checks.md`：数据或统计问题
+- `references/text-record-checks.md`：抄袭、引用、简历、作者身份或发表记录问题
+- `references/reporting-template.md`：详细报告撰写
+
 ## 示例 Prompt
 
 ```text
 Use $academic-fraud-detection to assess this paper and its supplementary data for image duplication, impossible statistics, and citation anomalies. Produce a neutral evidence table with limitations and recommended next checks.
 ```
 
-也可以用中文描述任务，例如：
-
 ```text
-使用 $academic-fraud-detection 检查这篇论文和补充数据中是否存在图片重复、统计结果不一致、引用异常等问题，并输出中立的证据表、局限性和下一步核查建议。
+使用这个仓库中的 Academic Fraud Detection Skill，检查所提供论文、图片和参考文献中的科研诚信风险信号。不要做公开指控；请报告证据、不确定性、可能的良性解释和下一步核查建议。
 ```
 
 ## 预期输出
@@ -167,6 +243,8 @@ Use $academic-fraud-detection to assess this paper and its supplementary data fo
 academic-fraud-detection/
 ├── SKILL.md
 ├── README.md
+├── AGENTS.md
+├── CLAUDE.md
 ├── agents/
 │   └── openai.yaml
 └── references/
