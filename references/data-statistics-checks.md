@@ -1,6 +1,6 @@
 # Data and Statistics Checks
 
-Use these checks for raw datasets, processed datasets, metadata, tables, supplements, reported p-values, regression outputs, trial data, survey data, omics data, and numerical claims.
+Use for raw datasets, processed datasets, metadata, tables, supplements, reported p-values, regression outputs, trial data, survey data, omics data, and numerical claims.
 
 ## Evidence to Collect
 
@@ -9,7 +9,7 @@ Use these checks for raw datasets, processed datasets, metadata, tables, supplem
 - Repository metadata, commit history, file timestamps, accession IDs, and checksums when available.
 - Sample ID maps, group labels, batch labels, units, normalization methods, filtering thresholds, and transformation steps.
 
-## Checks
+## Core Checks
 
 1. Recompute reported statistics when raw or sufficient summary data is available.
 2. Check arithmetic consistency: totals, percentages, means, standard deviations, standard errors, confidence intervals, degrees of freedom, and p-values.

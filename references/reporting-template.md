@@ -1,6 +1,6 @@
 # Reporting Template
 
-Use this structure for detailed figure, data, statistics, code, and reproducibility integrity reports.
+Use this structure for figure, data, statistics, code, and reproducibility integrity reports.
 
 ## Executive Summary
 

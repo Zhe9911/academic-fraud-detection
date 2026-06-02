@@ -1,6 +1,6 @@
 # Code and Reproducibility Checks
 
-Use these checks for scripts, notebooks, workflow files, containers, package manifests, code repositories, analysis pipelines, plotting code, and claims that results are reproducible from shared data.
+Use for scripts, notebooks, workflow files, containers, package manifests, repositories, analysis pipelines, plotting code, and reproducibility claims.
 
 ## Evidence to Collect
 
@@ -10,7 +10,7 @@ Use these checks for scripts, notebooks, workflow files, containers, package man
 - Scripts or notebooks that generate paper figures, tables, statistical models, or intermediate processed data.
 - Random seeds, configuration files, command-line arguments, and preprocessing parameters.
 
-## Checks
+## Core Checks
 
 1. Map each checked paper result to the code and data that should produce it.
 2. Verify that referenced input files exist and match the data availability statement.

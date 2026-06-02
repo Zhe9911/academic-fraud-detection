@@ -1,17 +1,17 @@
 ---
 name: academic-fraud-detection
-description: Audit research papers for figure, raw data, statistical, code, and reproducibility integrity issues. Use when asked to inspect manuscripts, preprints, published papers, supplements, figures/images, charts, tables, raw or processed datasets, metadata, analysis scripts, notebooks, repositories, statistical results, or data availability claims for image manipulation, duplicated panels, mismatched labels, impossible values, non-reproducible results, code/data inconsistencies, or evidence reports focused on paper figures, data, and code.
+description: Audit research papers for figure, data, statistics, code, and reproducibility integrity issues. Use when asked to inspect manuscripts, preprints, papers, supplements, figures/images, charts, tables, raw or processed datasets, metadata, scripts, notebooks, repositories, statistical results, or data availability claims for duplicated panels, image manipulation, mismatched labels, impossible values, code/data inconsistencies, non-reproducible outputs, or technical evidence reports.
 ---
 
 # Academic Fraud Detection
 
 ## Scope
 
-Focus on the technical integrity of paper outputs: figures, charts, tables, raw data, processed data, metadata, statistical results, code, notebooks, repositories, and reproducibility claims.
+Focus on technical integrity: figures, charts, tables, raw data, processed data, metadata, statistical results, code, notebooks, repositories, and reproducibility claims.
 
 Do not perform broad background investigations. Do not check plagiarism, text reuse, citation networks, author identity, affiliation history, CV claims, publication lists, retraction status, or institutional reputation unless the user explicitly asks for those outside this skill.
 
-Use live sources only to obtain or verify the artifacts needed for the data audit: paper PDF, supplements, dataset accession, code repository, protocol, version date, and related data files.
+Use live sources only to obtain audit artifacts: paper PDF, supplements, dataset accession, code repository, protocol, version date, and related data files.
 
 ## Operating Standard
 
@@ -23,32 +23,28 @@ If the user provides too little material, do a bounded triage from available evi
 
 ## Workflow
 
-1. Define the audit target: paper/version, figures/tables under concern, dataset, code repository, statistical result, and expected output format.
-2. Build an evidence inventory: PDF, supplements, original/uncropped figures, raw data, processed data, metadata, protocols, scripts, notebooks, environment files, repository commits, and result tables. Mark each item as provided, found live, inaccessible, or needed.
-3. Preserve traceability: keep artifact names, versions, access dates, DOI/URL/accession IDs, commit hashes, and page/figure/table coordinates for every observation.
-4. Select checks:
+1. Define the audit target: paper/version, figure/table/result/data/code under concern, and expected output.
+2. Build an evidence inventory: PDF, supplements, original figures, raw data, processed data, metadata, protocols, scripts, notebooks, environment files, commits, and result tables. Mark each as provided, found live, inaccessible, or needed.
+3. Preserve traceability: record artifact names, versions, access dates, DOI/URL/accession IDs, commit hashes, and page/figure/table/file coordinates.
+4. Load only relevant checks:
    - Figures/images/charts: read `references/figure-image-checks.md`.
    - Data/statistics: read `references/data-statistics-checks.md`.
    - Code/reproducibility: read `references/code-reproducibility-checks.md`.
    - Reporting: read `references/reporting-template.md`.
-5. Run only checks supportable by the available artifacts. Prefer reproducible comparisons, recalculations, and file-to-result reconciliation over impressionistic claims.
+5. Run only checks supportable by available artifacts. Prefer comparisons, recalculations, and file-to-result reconciliation over impressionistic claims.
 6. Rank findings by evidentiary strength:
    - High: directly observable duplication/manipulation, impossible values, contradictory metadata, or reproducible analysis inconsistency.
    - Medium: strong technical pattern requiring explanation but with plausible benign causes.
    - Low: weak anomaly, missing information, or pattern that needs original files or reruns.
-7. Prepare output with a concise summary, evidence inventory, evidence table, limitations, benign alternatives, and recommended next checks.
+7. Return a concise summary, evidence inventory, evidence table, limitations, benign alternatives, and next checks.
 
 ## Intake Checklist
 
-For papers or preprints, collect DOI/URL, version date, PDF, supplements, figures under concern, data/code links, protocols, and methods sections relevant to the checked results.
-
-For figures and charts, collect source panels if available, captions, axis labels, legends, scale bars, sample/group labels, plotting code, and the table or data file used to generate each visual.
-
-For datasets and statistics, collect raw data, processed data, metadata, sample IDs, reported sample sizes, statistical methods, summary statistics, and table/figure locations.
-
-For code and reproducibility, collect scripts, notebooks, package/environment files, containers, workflow files, input/output paths, seeds, commit hashes, and instructions from the repository.
-
-For user-provided allegations, extract concrete checkable claims about figures, data, statistics, or code. Ignore unsupported conclusions until evidence is reviewed.
+- Paper: DOI/URL, version, PDF, supplements, relevant methods, data/code links.
+- Figures/charts: source panels, captions, labels, legends, scale bars, plotting code, source tables/data.
+- Data/statistics: raw data, processed data, metadata, sample IDs, n, methods, summary statistics.
+- Code/reproducibility: scripts, notebooks, environments, containers, workflow files, input/output paths, seeds, commits, run instructions.
+- Allegations: extract only concrete checkable claims about figures, data, statistics, or code.
 
 ## Guardrails
 

@@ -2,12 +2,12 @@
 
 Use `SKILL.md` as the main instruction file for auditing paper figures, raw data, statistical results, code, and reproducibility claims.
 
-When a task involves a specific concern, load only the relevant reference file:
+Load only the relevant reference file:
 
-- `references/figure-image-checks.md` for image, figure, chart, blot, gel, microscopy, or visual-data concerns.
-- `references/data-statistics-checks.md` for raw data, metadata, numerical consistency, and statistical concerns.
-- `references/code-reproducibility-checks.md` for code, notebooks, repositories, pipelines, dependency, and reproducibility concerns.
-- `references/reporting-template.md` when preparing a detailed technical evidence report.
+- `references/figure-image-checks.md`: figures, images, charts, blots, gels, microscopy.
+- `references/data-statistics-checks.md`: raw/processed data, metadata, numerical/statistical consistency.
+- `references/code-reproducibility-checks.md`: code, notebooks, repositories, pipelines, dependencies, reproducibility.
+- `references/reporting-template.md`: technical evidence reports.
 
 Do not broaden the task into plagiarism, citation, CV, authorship, affiliation, retraction, or publication-record investigation unless the user explicitly asks for that separately.
 

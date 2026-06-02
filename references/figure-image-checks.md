@@ -1,6 +1,6 @@
 # Figure and Image Checks
 
-Use these checks for microscopy, gels/blots, flow cytometry plots, histology, charts, western blots, mass spectra, plots, tables rendered as figures, and any visual result in a paper or supplement.
+Use for microscopy, gels/blots, flow cytometry plots, histology, charts, western blots, mass spectra, plots, tables rendered as figures, and other visual results.
 
 ## Evidence to Collect
 
@@ -9,7 +9,7 @@ Use these checks for microscopy, gels/blots, flow cytometry plots, histology, ch
 - Captions, methods, declared image-processing rules, and journal image policy.
 - Source data, plotting code, sample/group metadata, and table values used to generate charts.
 
-## Checks
+## Core Checks
 
 1. Inspect within-figure duplication: repeated bands, cells, colonies, lanes, backgrounds, tissue structures, axes, legends, or error bars.
 2. Inspect cross-figure and cross-paper reuse: same image presented as different experiment, condition, sample, time point, or biological replicate.
@@ -22,7 +22,7 @@ Use these checks for microscopy, gels/blots, flow cytometry plots, histology, ch
 9. Check whether representative images are supported by the quantified result and whether selection criteria are documented.
 10. Check source-data availability for each figure: raw image, uncropped blot, source table, plotting script, or repository output.
 
-## Practical Review Steps
+## Practical Steps
 
 Use side-by-side comparison before applying transformations. If transformations are needed, record each step: crop, scale, rotate, flip, contrast/levels, channel split, overlay, or edge enhancement.
 
